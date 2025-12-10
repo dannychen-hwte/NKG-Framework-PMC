@@ -1,0 +1,6 @@
+__pycache__
+build/*
+dist/*
+kgstand.egg-info/*
+.eggs/*
+logs/*

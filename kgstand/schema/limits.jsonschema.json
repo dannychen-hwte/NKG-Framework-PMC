@@ -1,0 +1,35 @@
+{
+    "definitions": {
+        "limits_def": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "comparator"],
+            "properties": {
+                "name": {"type": "string"},
+                "unit": {"type": "string"},
+                "min": {"type": "number"},
+                "max": {"type": "number"},
+                "comparator": {
+                    "enum": [
+                        "NONE", "EQ", "NE", "GT", "LT", "GE", "LE", "GTLT",
+                        "GELE", "GELT", "GTLE", "INC"
+                    ]
+                },
+                "disable": {"type": "boolean"},
+                "expected_string": {"type": "string"},
+                "mid": {"type": "string"}
+            }
+        }
+    },
+    "title": "Task Sequences Limits",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "limits": {
+            "type": "object",
+            "patternProperties": {
+                ".*": {"$ref": "#/definitions/limits_def"}
+            }
+        }
+    }
+}

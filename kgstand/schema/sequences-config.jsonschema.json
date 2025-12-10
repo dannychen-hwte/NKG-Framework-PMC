@@ -1,0 +1,42 @@
+{
+    "definitions": {
+        "overrides_def": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "limits_def": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "comparator"],
+            "properties": {
+                "name": {"type": "string"},
+                "unit": {"type": "string"},
+                "min": {"type": "number"},
+                "max": {"type": "number"},
+                "comparator": {
+                    "enum": [
+                        "NONE", "EQ", "NE", "GT", "LT", "GE", "LE", "GTLT",
+                        "GELE", "GELT", "GTLE", "INC"
+                    ]
+                },
+                "disable": {"type": "boolean"},
+                "expected_string": {"type": "string"}
+            }
+        }
+    },
+    "title": "FactoryStand Sequences Config File",
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+        "limits": {
+            "type": "object",
+            "patternProperties": {
+                ".*": {"$ref": "#definitions/limits_def"}
+            },
+            "overrides": {"$ref": "#definitions/overrides_def"}
+        },
+        "continue_on_failure": {"type": "boolean"},
+        "disable_teardown": {"type": "boolean"},
+        "disable_teardown_on_failure": {"type": "boolean"}
+    }
+}

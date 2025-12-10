@@ -1,0 +1,113 @@
+{
+    "definitions": {
+        "station_def": {
+            "type": "object",
+            "required": ["operator_id", "program_name", "program_version"],
+            "properties": {
+                "operator_id": {"type": "string"},
+                "program_name": {"type": "string"},
+                "program_version": {"type": "string"}
+            }
+        },
+        "dut_def": {
+            "type": "object",
+            "required": ["part_number", "serial_number"],
+            "properties": {
+                "part_number": {"type": "string"},
+                "serial_number": {"type": "string"}
+            }
+        },
+        "summary_def": {
+            "type": "object",
+            "required": ["start_time", "stop_time", "result"],
+            "properties": {
+                "start_time": {"type": "string"},
+                "stop_time": {"type": "string"},
+                "result": {"type": "boolean"}
+            }
+        },
+        "measurement_def": {
+            "type": "object",
+            "required": [
+                "timestamp", "name", "results", "measured_value",
+                "min_value","max_value", "measurement_unit", "comparator"
+            ],
+            "properties": {
+                "timestamp": {"type": "string"},
+                "number": {"type": "integer"},
+                "name": {"type": "string"},
+                "results": {"type": "boolean"},
+                "measured_value": {"type": "string"},
+                "min_value": {"type": "string"},
+                "max_value": {"type": "string"},
+                "measurement_unit": {"type": "string"},
+                "comparator": {"type": "string"},
+                "note": {"type": "string"}
+            }
+        },
+        "measurements_def": {
+            "type": "array",
+            "items": {"$ref": "#/definitions/measurement_def"}
+        },
+        "test_def": {
+            "type": "object",
+            "required": ["name", "start_time", "stop_time", "status"],
+            "properties": {
+                "name": {"type": "string"},
+                "number": {"type": "number"},
+                "start_time": {"type": "string"},
+                "stop_time": {"type": "string"},
+                "note": {"type": "string"},
+                "status": {"type": "boolean"},
+                "tid": {"type": "string"},
+                "measurements": {"$ref": "#/definitions/measurements_def"}
+            }
+        },
+        "tests_def": {
+            "type": "array",
+            "items": {"$ref": "#/definitions/test_def"}
+        },
+        "prop_def": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+                "name": {"type": "string"}
+            },
+            "additionalProperties": {"type": "string"}
+        },
+        "prop_list_def": {
+            "type": "array",
+            "items": {"$ref": "#/definitions/prop_def"}
+        },
+        "notes_def": {
+            "type": "array",
+            "items": {"type": "string"}
+        },
+        "attachment_def": {
+            "type": "object",
+            "required": ["filename", "data"],
+            "properties": {
+                "filename": {"type": "string"},
+                "data": {"type": "string"},
+                "encoding": {"type": "number"}
+            }
+        },
+        "attachments_list_def": {
+            "type": "array",
+            "items": {"$ref": "#/definitions/attachment_def"}
+        }
+    },
+    "title": "FactoryStand Report File",
+    "type": "object",
+    "required": ["version", "dut", "summary", "testlist"],
+    "properties": {
+        "version": {"type": "number"},
+        "dut": {"$ref": "#/definitions/dut_def"},
+        "station": {"$ref": "#/definitions/station_def"},
+        "summary": {"$ref": "#/definitions/summary_def"},
+        "testlist": {"$ref": "#/definitions/tests_def"},
+        "properties": {"$ref": "#/definitions/prop_list_def"},
+        "attachments": {"$ref": "#/definitions/attachments_list_def"},
+        "notes": {"$ref": "#/definitions/notes_def"}
+    }
+}
